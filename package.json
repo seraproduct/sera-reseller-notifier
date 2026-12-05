@@ -1,0 +1,14 @@
+{
+  "name": "sera-reseller-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker for Sera Product reseller registration Telegram notifications",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}
