@@ -1,0 +1,8 @@
+name = "sera-reseller-notifier"
+main = "src/index.js"
+compatibility_date = "2026-01-15"
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "sera-product"
+ALLOWED_ORIGIN = "https://seraproduct.com,https://www.seraproduct.com"
