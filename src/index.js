@@ -14,13 +14,21 @@ let cachedAccessToken = { token: null, expiresAt: 0 };
 // ============================================================================
 // CORS & HTTP RESPONSE HELPERS
 // ============================================================================
+function getAllowedOrigins(env) {
+    const raw = env.ALLOWED_ORIGIN || "https://seraproduct.com,https://www.seraproduct.com";
+    return raw
+        .split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean);
+}
+
 function getCorsHeaders(request, env) {
-    const allowedOrigin = env.ALLOWED_ORIGIN || "https://seraproduct.com";
+    const allowedOrigins = getAllowedOrigins(env);
     const origin = request.headers.get("Origin");
 
-    if (origin === allowedOrigin) {
+    if (origin && allowedOrigins.includes(origin)) {
         return {
-            "Access-Control-Allow-Origin": allowedOrigin,
+            "Access-Control-Allow-Origin": origin,
             "Access-Control-Allow-Methods": "POST, OPTIONS",
             "Access-Control-Allow-Headers": "Content-Type, Authorization",
             "Access-Control-Max-Age": "86400",
@@ -459,10 +467,10 @@ export default {
             return new Response(null, { status: 204, headers: corsHeaders });
         }
 
-        // Enforce strict origin match
-        const allowedOrigin = env.ALLOWED_ORIGIN || "https://seraproduct.com";
+        // Enforce strict origin match (supports both seraproduct.com and www.seraproduct.com)
+        const allowedOrigins = getAllowedOrigins(env);
         const requestOrigin = request.headers.get("Origin");
-        if (requestOrigin !== allowedOrigin) {
+        if (!requestOrigin || !allowedOrigins.includes(requestOrigin)) {
             return jsonResponse({ success: false, error: "Forbidden origin" }, 403, corsHeaders);
         }
 
